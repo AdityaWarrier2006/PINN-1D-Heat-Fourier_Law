@@ -35,12 +35,12 @@ def train_inverse_pinn(
     model.train(iterations=adam_iters, display_every=1000)
 
     # 3. Fine-tune with L-BFGS
-    model.compile("L-BFGS", external_trainable_variables=alpha)
+    model.compile("L-BFGS", external_trainable_variables=alpha, loss_weights=[1, 1, 1, 100])
     print("Starting L-BFGS Optimization...")
     losshistory, train_state = model.train()
 
     # 4. Print Results & Save
-    print("Final alpha value:", alpha.numpy())
+    print("Final alpha value:", abs(float(dde.backend.to_numpy(alpha))))
     model.save(save_path)
     dde.saveplot(losshistory, train_state, issave=True, isplot=True)
 
