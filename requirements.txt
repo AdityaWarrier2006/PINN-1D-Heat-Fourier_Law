@@ -1,0 +1,6 @@
+deepxde
+tensorflow
+numpy
+scipy
+pandas
+matplotlib
