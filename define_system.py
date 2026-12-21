@@ -1,5 +1,5 @@
 import argparse
-import tensorflow as tf
+from deepxde.backend import abs as bkd_abs
 import numpy as np
 import deepxde as dde
 import get_data
@@ -17,7 +17,7 @@ args, _ = parser.parse_known_args()
 def pde(x, y):
     dy_t = dde.grad.jacobian(y, x, i=0, j=1)
     dy_xx = dde.grad.hessian(y, x, component=0, i=0, j=0)
-    return dy_t - tf.math.abs(alpha) * dy_xx
+    return dy_t - bkd_abs(alpha) * dy_xx
 
 geom = dde.geometry.Interval(0, 1)
 timedomain = dde.geometry.TimeDomain(0, 20)
